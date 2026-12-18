@@ -36,7 +36,7 @@ double inputDouble(const char* text, double minVal, double maxVal) {
 
 // Завдання 1: підрахунок точок у фігурі (варіант 20)
 void task1() {
-    double a = inputDouble("Введіть a (сторона квадрата, a > 0): ", 0.000001, 1e9);
+    double a = inputDouble("Введіть a (сторона квадрата, a > 0): ", 0.00001, 1e9);
     double r = inputDouble("Введіть r (радіус кола, 0 < r <= a/2): ", 0.000001, a / 2);
     int n = inputInt("Введіть кількість точок n: ", 1, 1000000);
 
@@ -65,17 +65,15 @@ void task2() {
     int n = inputInt("Введіть n (n >= 1): ", 1, 1000000);
 
     double sum = 0;     // сума
-    double xp = 1;      // x^(i-1)
     double sign = -1;   // (-1)^i
     double term;        // елемент ряду
 
     for (int i = 1; i <= n; i++) {
-        term = log(xp) / (sign / x);
+        term = (i - 1) * log(x) / (sign / x);   // ln x^(i-1) = (i-1) * ln x
         if (term == 0) term = 0;        // прибираємо "-0" у виводі
         sum += term;
         if (i % 3 == 0)   // кожен третій
             cout << "Елемент " << i << " = " << term << endl;
-        xp *= x;
         sign = -sign;
     }
     cout << "Сума = " << sum << endl;
